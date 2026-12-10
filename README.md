@@ -1,10 +1,16 @@
 # rs-get-started
 
-rs-get-started is a practice repository for trying the rapid-ship Kit from scratch. It has no product, and only people trying the Kit use it. It is a Python package, `rs_get_started`, for a small command-line program. The program has no command yet: a later pull request adds its one command, `hello`, test-first.
+rs-get-started is a practice repository for trying the rapid-ship Kit from scratch. It has no product, and only people trying the Kit use it. It is a Python package, `rs_get_started`, for a small command-line program. The program has one command, `hello`.
 
 ## Run it
 
-The program has no command yet, so there is nothing to start. The pull request that adds `hello` replaces this section with the steps to install and run it.
+Install [uv](https://docs.astral.sh/uv/). From the repository root, run:
+
+```sh
+uv run python -m rs_get_started hello
+```
+
+The program prints `Hello, world!` and exits with status 0. The first `uv run` also sets up the environment.
 
 ## Check a change
 
