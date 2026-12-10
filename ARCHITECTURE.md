@@ -2,17 +2,26 @@
 
 ## Purpose and context
 
-Replace this paragraph with what rs-get-started is for, who and what it works with, and the limits it works within.
+rs-get-started is a practice repository for trying the rapid-ship Kit from scratch. It has no product, and only people trying the Kit use it.
+
+The package `rs_get_started` is for a small command-line program. The program has no command yet: a later pull request adds its one command, `hello`, test-first. The code has no runtime dependencies. It uses no files, storage or network, and only `settings.py` reads the process environment.
 
 ## Main parts
 
 | Part | Where | What it does |
 | --- | --- | --- |
-| Replace this row with one part of the system | `path/` | What the part does, in one sentence |
+| Errors | `src/rs_get_started/errors.py` | Defines `UsageError`, which carries a problem the user can fix and the next step. |
+| Inputs | `src/rs_get_started/inputs.py` | Turns log-level text into a `Level`, or raises a `UsageError` that lists the allowed levels. |
+| Settings | `src/rs_get_started/settings.py` | Reads `LOG_LEVEL` and `WORKERS` from the environment into a checked `Settings`. |
+| Profiling | `src/rs_get_started/profiling.py` | Runs a workload under the py-spy profiler. No check times it. |
+
+The Kit supplied these four modules as the reference code for the Patterns in `docs/patterns/`. The program has no other code yet.
 
 ## How data moves
 
-Replace this section with how a request or a piece of data moves between the parts: where it enters, which parts change it, and where it is stored or returned.
+No request enters the program yet, because it has no command. The one flow is configuration. `load_settings` reads `LOG_LEVEL` and `WORKERS` from the environment and checks each value. `parse_level` turns the `LOG_LEVEL` text into a `Level`. A bad value stops `load_settings` with a `UsageError`. Otherwise `load_settings` returns a `Settings` to its caller, and nothing is stored.
+
+`profiling.workload` calls `load_settings` with a fixed environment, so py-spy has code to sample.
 
 ## Decisions
 

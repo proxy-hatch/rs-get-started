@@ -1,6 +1,6 @@
 # rs-get-started
 
-rs-get-started is this repository's product. Replace this paragraph with one that says what it does and who uses it.
+rs-get-started is a practice repository for trying the rapid-ship Kit from scratch. It has no product, and only people trying the Kit use it. The Python package `rs_get_started` has no command yet; a later pull request adds its one command, `hello`, test-first.
 
 ## Commands
 
